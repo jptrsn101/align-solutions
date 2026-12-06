@@ -214,7 +214,7 @@ When suggesting, provide the code ready to drop in — don't just describe it.
 - No drop shadows unless they serve a clear purpose
 - No gradients of any kind, no dark navy surfaces
 - No carousels or sliders as a solution to anything
-- No cookie banners, GDPR popups, or analytics scripts
+- No cookie banners, GDPR popups, or analytics scripts. Exception, added on request 2026-12-06: Vercel Web Analytics (cookieless, same-origin `/_vercel/insights/script.js`, two lines before `</head>` on every page; the privacy policy describes it). Keep it on every new page
 - No default Tailwind blue/indigo as a primary colour
 
 ---
