@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breagh Alpha | Align Solutions</title>
+  <!-- Private client page: never indexed, never linked from the site menu or sitemap.
+       vercel.json also sends X-Robots-Tag: noindex for everything under /clients/. -->
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="preload" href="/assets/fonts/NeueHaasDisplayMediu.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/NeueHaasDisplayBold.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    /* ─── Fonts: Medium and Bold only ─────────────────── */
+    @font-face {
+      font-family: 'NeueHaas';
+      src: url('/assets/fonts/NeueHaasDisplayMediu.woff2') format('woff2');
+      font-weight: 500; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'NeueHaas';
+      src: url('/assets/fonts/NeueHaasDisplayBold.woff2') format('woff2');
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+
+    /* ─── Brand tokens ────────────────────────────────── */
+    :root {
+      --cobalt:     #3e51a3;
+      --cobalt-dk:  #2f3d7e;
+      --navy:       #1b2456;
+      --white:      #ffffff;
+      --w90: rgba(255,255,255,0.9);
+      --w75: rgba(255,255,255,0.75);
+      --w60: rgba(255,255,255,0.6);
+      --w40: rgba(255,255,255,0.4);
+      --w22: rgba(255,255,255,0.22);
+      --w12: rgba(255,255,255,0.12);
+      --w07: rgba(255,255,255,0.07);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+      --glass-bg: rgba(27,36,86,0.34);
+      --glass-border: rgba(255,255,255,0.14);
+      --glass-blur: blur(18px);
+      --font: 'NeueHaas', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    /* ─── Base ────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--cobalt);
+      color: var(--w75);
+      font-family: var(--font);
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ─── Sheet: logo, hero name, unlock panel, footnote ─ */
+    .gate {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 40px 56px 36px;
+    }
+    .gate-logo { display: block; width: 150px; height: auto; }
+
+    .gate-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 72px 0 56px;
+    }
+
+    /* Hero: the project name, set as the one big thing on the page */
+    .gate-client {
+      margin: 0 0 18px;
+      font-size: 0.66rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--w60);
+    }
+    .gate-title {
+      margin: 0;
+      color: var(--white);
+      font-weight: 700;
+      font-size: clamp(3.4rem, 13vw, 11.5rem);
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+    }
+    .gate-sub {
+      max-width: 34ch;
+      margin: 26px 0 44px;
+      font-size: 1.15rem;
+      color: var(--w75);
+    }
+
+    /* Unlock panel: the shared frosted-glass recipe */
+    .glass {
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+    }
+    .unlock {
+      width: 100%;
+      max-width: 560px;
+      padding: 28px;
+    }
+    .unlock label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: var(--w90);
+    }
+    .unlock-row { display: flex; gap: 10px; }
+    .unlock input {
+      flex: 1;
+      min-width: 0;
+      height: 52px;
+      padding: 0 18px;
+      font: inherit;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      color: var(--white);
+      background: transparent;
+      border: 1px solid var(--w22);
+      border-radius: 999px;
+      outline: none;
+      transition: border-color 0.2s var(--ease-out);
+    }
+    .unlock input::placeholder { color: var(--w40); }
+    .unlock input:hover { border-color: var(--w40); }
+    .unlock input:focus-visible { border-color: var(--white); }
+    .unlock input[aria-invalid="true"] { border-color: var(--white); }
+
+    /* White pill button with cobalt ink */
+    .btn {
+      flex: none;
+      height: 52px;
+      padding: 0 26px;
+      font: inherit;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cobalt);
+      background: var(--white);
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-spring), opacity 0.2s var(--ease-out);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0) scale(0.97); }
+    .btn:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+    .btn:disabled { opacity: 0.6; cursor: progress; transform: none; }
+
+    /* Status line and load bar */
+    .status {
+      min-height: 1.4em;
+      margin: 14px 0 0;
+      font-size: 0.85rem;
+      color: var(--w75);
+    }
+    .status.is-error { color: var(--white); }
+    .bar {
+      height: 2px;
+      margin-top: 18px;
+      background: var(--w12);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--white);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    /* Footnote */
+    .gate-foot {
+      padding-top: 22px;
+      border-top: 1px solid var(--w12);
+      font-size: 0.78rem;
+      color: var(--w60);
+    }
+
+    /* Screen-reader only */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+
+    /* ─── Responsive (desktop-first, site convention) ─── */
+    @media (max-width: 768px) {
+      .gate { padding: 28px 24px 28px; }
+      .gate-main { padding: 56px 0 40px; }
+      .gate-sub { font-size: 1.05rem; margin: 20px 0 32px; }
+      .unlock { padding: 22px; }
+    }
+    @media (max-width: 480px) {
+      .gate { padding: 24px 16px; }
+      .gate-logo { width: 130px; }
+      .unlock-row { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+
+    /* ─── Reduced motion ──────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      .btn, .bar-fill, .unlock input { transition: none; }
+      .btn:hover, .btn:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="gate">
+    <header>
+      <img class="gate-logo" src="/Brand_Assets/SVG%20Logos/logo-lockup-white.svg" alt="Align Solutions" width="150" height="46" />
+    </header>
+
+    <main class="gate-main">
+      <p class="gate-client">Prepared for INEOS</p>
+      <h1 class="gate-title">Breagh Alpha</h1>
+      <p class="gate-sub">Equipment criticality and P&amp;IDs. Enter the password Align Solutions sent you to open the presenter.</p>
+
+      <form class="unlock glass" id="unlock" autocomplete="off" novalidate>
+        <label for="pw">Password</label>
+        <div class="unlock-row">
+          <input id="pw" name="password" type="password" autocomplete="current-password"
+                 spellcheck="false" autocapitalize="off" required aria-describedby="status" />
+          <button class="btn" id="go" type="submit">Open presenter</button>
+        </div>
+        <div class="bar" aria-hidden="true"><div class="bar-fill" id="bar"></div></div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+      <noscript><p class="status">This presenter needs JavaScript switched on.</p></noscript>
+    </main>
+
+    <footer class="gate-foot">
+      <p>Confidential. Contains INEOS equipment and spares data. Do not share the link or password.</p>
+    </footer>
+  </div>
+
+  <script>
+  /*
+   * Password gate for the Breagh Alpha presenter.
+   * presenter.bin holds Mark's HTML file, gzipped and encrypted (AES-256-GCM, key from
+   * PBKDF2-SHA256 with 600,000 iterations). The site repository is public, so the readable
+   * file never goes into it: only the right password can turn presenter.bin back into the page.
+   * On success the original HTML replaces this page exactly as Mark supplied it.
+   * Layout of presenter.bin: "ALGN1" | salt (16 bytes) | iv (12 bytes) | ciphertext.
+   */
+  (function () {
+    'use strict';
+
+    var SRC = 'presenter.bin';
+    var ITERATIONS = 600000;
+    var SESSION_KEY = 'align-breagh-alpha';
+
+    var form = document.getElementById('unlock');
+    var input = document.getElementById('pw');
+    var button = document.getElementById('go');
+    var statusEl = document.getElementById('status');
+    var bar = document.getElementById('bar');
+
+    var download = null; // shared promise, so a wrong password never downloads the file twice
+
+    /* Show a status message; isError switches the field into its invalid state */
+    function setStatus(text, isError) {
+      statusEl.textContent = text;
+      statusEl.classList.toggle('is-error', !!isError);
+      input.setAttribute('aria-invalid', isError ? 'true' : 'false');
+    }
+
+    /* Move the load bar (0 to 1); only while an unlock is running, not during the background download */
+    function setProgress(p) {
+      if (!button.disabled && p > 0) return;
+      bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, p)) + ')';
+    }
+
+    /* Fetch the encrypted file once, reporting progress while it streams in */
+    function fetchEncrypted() {
+      if (download) return download;
+      download = fetch(SRC, { cache: 'no-cache' }).then(function (res) {
+        if (!res.ok) throw new Error('fetch');
+        var total = Number(res.headers.get('content-length')) || 0;
+        if (!res.body || !total) return res.arrayBuffer();
+        var reader = res.body.getReader();
+        var chunks = [], received = 0;
+        function pump() {
+          return reader.read().then(function (r) {
+            if (r.done) {
+              var out = new Uint8Array(received), off = 0;
+              chunks.forEach(function (c) { out.set(c, off); off += c.length; });
+              return out.buffer;
+            }
+            chunks.push(r.value);
+            received += r.value.length;
+            setProgress(0.8 * received / total);
+            return pump();
+          });
+        }
+        return pump();
+      });
+      download.catch(function () { download = null; });
+      return download;
+    }
+
+    /* Turn the password and the encrypted bytes back into Mark's HTML; rejects on a wrong password */
+    function decrypt(buffer, password) {
+      var bytes = new Uint8Array(buffer);
+      var magic = new TextDecoder().decode(bytes.subarray(0, 5));
+      if (magic !== 'ALGN1') return Promise.reject(new Error('format'));
+      var salt = bytes.subarray(5, 21);
+      var iv = bytes.subarray(21, 33);
+      var data = bytes.subarray(33);
+      var subtle = window.crypto.subtle;
+      return subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey'])
+        .then(function (base) {
+          return subtle.deriveKey(
+            { name: 'PBKDF2', salt: salt, iterations: ITERATIONS, hash: 'SHA-256' },
+            base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        })
+        .then(function (key) {
+          return subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, data).catch(function () {
+            throw new Error('password');
+          });
+        })
+        .then(function (gz) {
+          setProgress(0.95);
+          var stream = new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'));
+          return new Response(stream).text();
+        });
+    }
+
+    /* Replace this page with the presenter, exactly as supplied */
+    function show(html) {
+      setProgress(1);
+      document.open();
+      document.write(html);
+      document.close();
+    }
+
+    /* Run the full unlock: download, decrypt, show. remember=true keeps it open on refresh */
+    function unlock(password, remember) {
+      button.disabled = true;
+      input.disabled = true;
+      setStatus('Opening the presenter. This can take a few seconds.', false);
+      setProgress(0.04);
+      return fetchEncrypted()
+        .then(function (buf) {
+          setProgress(0.85);
+          return decrypt(buf, password);
+        })
+        .then(function (html) {
+          if (remember) {
+            try { sessionStorage.setItem(SESSION_KEY, password); } catch (e) { /* storage blocked: fine */ }
+          }
+          show(html);
+        })
+        .catch(function (err) {
+          try { sessionStorage.removeItem(SESSION_KEY); } catch (e) { /* ignore */ }
+          setProgress(0);
+          button.disabled = false;
+          input.disabled = false;
+          if (err && err.message === 'password') {
+            setStatus('That password is not right. Check it against the one you were sent and try again.', true);
+            input.select();
+          } else {
+            setStatus('The presenter could not load. Check your connection and try again.', true);
+          }
+          input.focus();
+        });
+    }
+
+    /* Browser support: Web Crypto and gzip streams are needed to open the file */
+    if (!window.crypto || !window.crypto.subtle || typeof DecompressionStream === 'undefined') {
+      setStatus('This browser cannot open the presenter. Use a current version of Chrome, Edge, Safari or Firefox.', true);
+      button.disabled = true;
+      return;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var password = input.value.trim();
+      if (!password) {
+        setStatus('Enter the password to open the presenter.', true);
+        input.focus();
+        return;
+      }
+      unlock(password, true);
+    });
+
+    /* Same tab, same session: a refresh reopens the presenter without asking again */
+    var saved = null;
+    try { saved = sessionStorage.getItem(SESSION_KEY); } catch (e) { /* ignore */ }
+    if (saved) {
+      unlock(saved, true);
+    } else {
+      input.focus();
+      fetchEncrypted().catch(function () { /* retried on submit */ }); // start the download while they type
+    }
+  })();
+  </script>
+</body>
+</html>
